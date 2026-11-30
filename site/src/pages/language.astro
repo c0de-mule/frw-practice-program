@@ -1,0 +1,303 @@
+---
+import Base from '../layouts/Base.astro';
+// Landing page for readers of the Frontiers paper, which links to energytapping.com/language.
+// Minimal header (FRW wordmark home + one link out), same as the Field Guide sign-up page.
+const navItems = [
+  { label: 'Energy Tapping Website', href: 'https://www.energytapping.com', newTab: true },
+];
+---
+<Base
+  navItems={navItems}
+  brandHref="/"
+  title="The Framework — Finding the Right Words"
+  description="A research-based framework for therapist language in acupoint tapping: three directions — Attune, Explore, and Lead — with a sample clinical scenario, the free Field Guide, and the Practice Program.">
+
+  <div class="lang">
+
+    <!-- Hero: the framework in brief -->
+    <section class="hero">
+      <p class="eyebrow">A Framework for Tapping Practitioners</p>
+      <h1>What to Say at the Next Tapping Point</h1>
+      <div class="lede">
+        <p>Protocols tell practitioners where to tap. What to say while the client taps is usually learned by example and worked out session by session. A decade of research, now published in <i>Frontiers in Psychology</i>, has organized that language into a framework practitioners can learn.</p>
+        <p>Every effective tapping phrase moves the session in one of three directions.</p>
+      </div>
+      <div class="dirs">
+        <div class="dir d-a"><b>Attune</b><span>Meet the client where they are.</span></div>
+        <div class="dir d-e"><b>Explore</b><span>Open up what lies beneath.</span></div>
+        <div class="dir d-l"><b>Lead</b><span>Move toward change.</span></div>
+      </div>
+      <div class="lede">
+        <p>Within each direction, seven kinds of wording carry it forward. Think of the directions as a compass and the 21 variations as a map of the wording that will carry you there.</p>
+        <p>Two companion resources put both to work. A free Field Guide sets out the framework. An online Practice Program builds the skill, one clinical moment at a time.</p>
+      </div>
+      <p class="cite">Feinstein, D., &amp; Rajah, S. (2026). <a href="https://energytapping.com/wordingstudy" target="_blank" rel="noopener">Finding the right words: A process-informed framework for therapist language in acupoint tapping psychotherapy.</a> <i>Frontiers in Psychology, 17</i>:1800386.</p>
+    </section>
+
+    <!-- Sample scenario -->
+    <section class="scene-sec" id="try">
+      <p class="sec-eyebrow">Try a scenario</p>
+      <h2 class="sec">What Would You Say Next?</h2>
+      <p class="sec-intro">Here is the framework at work, in one of the 144 clinical moments from the Practice Program. Choose the phrase you would offer, and you&rsquo;ll see the reasoning behind all four possibilities.</p>
+      <div class="try-card" id="try-card">
+        <p class="try-scene">For two sessions she has been deliberating about her mother&rsquo;s boxes, still stacked in the living room a year after the funeral. She has weighed the comfort they give her against a house crowded with them. Her SUD has not budged from 5. Today she says, &ldquo;We&rsquo;ve been over the pros and cons. So why can&rsquo;t I move a single box?&rdquo;</p>
+        <p class="try-note">This scenario is from Tier 3, where all four options are plausible. Your task is to find the phrase that best fits this moment.</p>
+        <div class="try-setup">Every reason she can name has been examined.</div>
+        <p class="try-prompt">Which best fits this moment? <span class="try-instr"><b>Click on</b> one to see the reasoning behind all four.</span></p>
+        <div class="try-opts" id="try-opts">
+          <button class="try-opt" data-i="0" data-correct="false">
+            <span class="try-key">A</span>
+            <span class="try-body">
+              <span class="try-t">&ldquo;The boxes still comfort me, and at the same time they&rsquo;re slowly taking over the living room and the life I&rsquo;m trying to live in it. True or false?&rdquo;</span>
+              <span class="try-why"><b>Costs and benefits, already exhausted.</b> Weighing again the costs and benefits she has already mapped is exactly why the number is stuck. When the weighing stalls, the answer is underneath it, not in it.</span>
+            </span>
+          </button>
+          <button class="try-opt" data-i="1" data-correct="false">
+            <span class="try-key">B</span>
+            <span class="try-body">
+              <span class="try-t">&ldquo;There&rsquo;s no timeline for grief. I can take all the time I need.&rdquo;</span>
+              <span class="try-why"><b>Grief language as validation.</b> A common, well-meaning response that treats the stuck SUD as more grief work. But she&rsquo;s not asking for time. She&rsquo;s stuck because the boxes are doing a job she hasn&rsquo;t named. Comfort here delays inquiry.</span>
+            </span>
+          </button>
+          <button class="try-opt" data-i="2" data-correct="true">
+            <span class="try-key">C</span>
+            <span class="try-body">
+              <span class="try-t">&ldquo;As long as her boxes fill the house, I never have to finish saying goodbye. True or false?&rdquo;</span>
+              <span class="try-why"><b>Explore &mdash; Investigating Secondary Gains.</b> A stall after a thorough weighing means something unnamed is holding the pattern. Here, keeping the boxes lets her avoid finishing her goodbye. That&rsquo;s the stuck 5 talking.</span>
+            </span>
+          </button>
+          <button class="try-opt" data-i="3" data-correct="false">
+            <span class="try-key">D</span>
+            <span class="try-body">
+              <span class="try-t">&ldquo;This weekend: dumpster, donation run, done.&rdquo;</span>
+              <span class="try-why"><b>Leading against an unexamined guardian.</b> The boxes have a job. Evicted before it&rsquo;s understood, the grief finds a new container.</span>
+            </span>
+          </button>
+        </div>
+        <div class="try-takeaway"><b>Takeaway</b>When the number stalls after a thorough weighing of costs and benefits, the weighing is done. Look for the payoff hiding underneath.</div>
+      </div>
+      <p class="more"><a href="https://go.energytapping.com/#try">Ten more free scenarios on the program page &rarr;</a></p>
+    </section>
+
+    <!-- The two companions -->
+    <section class="comp-sec">
+      <p class="sec-eyebrow">The two companions</p>
+      <h2 class="sec">The Framework, Made Usable</h2>
+      <p class="sec-intro">The Field Guide puts the map in your hands. The Practice Program builds the skill of using it.</p>
+      <div class="pair">
+        <div class="res" id="guide">
+          <p class="tag">Free</p>
+          <h3>The Field Guide</h3>
+          <p>The framework, arranged for use in session. It reads in about an hour.</p>
+          <ul>
+            <li>All 21 variations, each with three examples of effective wording</li>
+            <li>The framework as applied in one client&rsquo;s course of treatment</li>
+            <li>Nine errors even skilled practitioners make, and how to catch them</li>
+            <li>40 pages, free to share with trainees and colleagues</li>
+          </ul>
+          <div class="form-card" id="signup">
+            <form id="fg-form" novalidate>
+              <h4>Receive the Free Field Guide</h4>
+              <div class="field">
+                <label for="fname">First name</label>
+                <input id="fname" name="first_name" type="text" autocomplete="given-name" placeholder="First name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+              </div>
+              <p class="err" id="err" role="alert">Please enter your first name and a valid email address.</p>
+              <label class="check"><input type="checkbox" name="optin" id="optin"> <span>I&rsquo;d also like a few short emails to help me put the Guide into practice, plus occasional clinical examples, research updates, and news from David Feinstein, PhD.</span></label>
+              <button type="submit">Send Me the Free Field Guide</button>
+              <p class="fine">The Field Guide is free. Additional emails are optional, and you can unsubscribe at any time.</p>
+            </form>
+            <div id="thanks" hidden>
+              <h4>Your Field Guide is ready</h4>
+              <p>Thank you<span id="t-name"></span>. You can start reading now. We&rsquo;ve also emailed the link to <b id="t-email"></b> so you can come back to it anytime.</p>
+              <a class="read" href="https://go.energytapping.com/fieldguide/">Read the Field Guide &rarr;</a>
+              <p class="fine fine-tight">The email can take a few minutes. If it doesn&rsquo;t arrive, check your spam folder, or simply use the link above.</p>
+            </div>
+          </div>
+        </div>
+        <div class="res" id="program">
+          <p class="tag">$129 &middot; lifetime access</p>
+          <h3>The Practice Program</h3>
+          <p>144 clinical moments across 140 presenting issues, like the one above. In each, you choose what to say and then see why the best option moves the session forward and why the others fall short.</p>
+          <ul>
+            <li>Three tiers: sensing the direction, shaping the phrase, and choosing among closely competing phrasings</li>
+            <li>A Practice Profile that builds tier by tier into a full picture of your own tendencies</li>
+            <li>The option to write your own phrase before the choices appear</li>
+            <li>6 CE hours available through ACEP</li>
+            <li>14-day full refund</li>
+          </ul>
+          <a class="go" href="https://go.energytapping.com/">About the Practice Program &rarr;</a>
+        </div>
+      </div>
+      <figure class="quote">
+        <blockquote>&ldquo;. . . a valuable resource for both new and experienced tapping practitioners who want to move beyond simply applying a technique and develop greater precision, sensitivity, and skill in their clinical work.&rdquo;</blockquote>
+        <figcaption><b>Peta Stapleton, PhD</b> &middot; Professor of Psychology, Bond University, and author of <i>The Science Behind Tapping</i></figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <!-- Scenario: reveal the reasoning for all four options after one click. -->
+  <script is:inline>
+    (function(){
+      var card=document.getElementById('try-card'); if(!card) return;
+      var opts=card.querySelectorAll('.try-opt'), keys='ABCD', best=0;
+      opts.forEach(function(o,i){ if(o.getAttribute('data-correct')==='true') best=i; });
+      var v=document.createElement('p'); v.className='try-verdict'; v.setAttribute('aria-live','polite');
+      card.querySelector('.try-opts').before(v);
+      opts.forEach(function(o,i){
+        o.addEventListener('click',function(){
+          if(card.classList.contains('answered')) return;
+          card.classList.add('answered');
+          opts[best].classList.add('correct');
+          if(i===best){ v.textContent='✓ Best answer.'; v.className='try-verdict good'; }
+          else{ o.classList.add('wrongpick'); v.textContent='Not this time. The best answer is '+keys[best]+'.'; v.className='try-verdict miss'; }
+        });
+      });
+    })();
+  </script>
+
+  <!-- Field Guide form: posts to our serverless function /api/subscribe (which tags the contact in
+       ActiveCampaign server-side; the key never touches the browser), then shows the inline thank-you
+       either way so the Guide is never blocked. Matches /receive-field-guide/. -->
+  <script is:inline>
+    (function(){
+      var form=document.getElementById('fg-form'), err=document.getElementById('err');
+      if(!form) return;
+      var done=false;
+      form.addEventListener('submit',function(e){
+        e.preventDefault();
+        if(done) return;
+        var n=document.getElementById('fname').value.trim(), m=document.getElementById('email').value.trim();
+        if(!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){ err.classList.add('on'); return; }
+        err.classList.remove('on');
+        done=true;
+        var btn=form.querySelector('button[type=submit]');
+        if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
+        var optin=!!(document.getElementById('optin')||{}).checked;
+        var reveal=function(){
+          document.getElementById('t-name').textContent=', '+n;
+          document.getElementById('t-email').textContent=m;
+          form.hidden=true; document.getElementById('thanks').hidden=false;
+        };
+        fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first_name:n,email:m,optin:optin})})
+          .then(reveal).catch(reveal);
+      });
+    })();
+  </script>
+
+  <style is:global>
+    html{scroll-padding-top:72px}
+    .lang{max-width:1040px;margin:0 auto;padding:0 1.3rem}
+
+    /* Hero */
+    .lang .hero{max-width:720px;margin:0 auto;padding:3rem 0 1.2rem}
+    .lang .eyebrow{font-family:var(--ui);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.74rem;color:var(--brass-deep);margin:0 0 .9rem}
+    .lang .hero h1{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 .9rem;text-wrap:balance}
+    .lang .lede p{color:var(--ink-soft);font-size:1.05rem;line-height:1.62;margin:0 0 .9rem}
+    .lang .lede p:last-child{margin-bottom:0}
+    .lang .cite{font-size:.86rem;color:var(--ink-faint);line-height:1.5;margin-top:1.1rem}
+    .lang .cite a{color:var(--ink-soft)}
+
+    /* Three directions */
+    .lang .dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.5rem 0}
+    .lang .dir{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:1rem;text-align:center}
+    .lang .dir b{display:block;font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--c);margin-bottom:.15rem}
+    .lang .dir span{font-size:.92rem;color:var(--ink-soft)}
+    .lang .d-a{--c:#2E86B5}.lang .d-e{--c:#CB8642}.lang .d-l{--c:#4E9A6E}
+
+    /* Section headers */
+    .lang .scene-sec{max-width:760px;margin:0 auto;padding:1.8rem 0 2.4rem}
+    .lang .comp-sec{padding:1.8rem 0 3rem}
+    .lang .sec-eyebrow{text-align:center;font-family:var(--ui);font-weight:700;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-deep);margin:0 0 .5rem}
+    .lang h2.sec{font-family:var(--serif);font-weight:500;text-align:center;font-size:clamp(1.6rem,3.4vw,2.1rem);color:var(--navy);margin:0 0 .6rem;text-wrap:balance}
+    .lang .sec-intro{text-align:center;color:var(--ink-soft);max-width:36rem;margin:0 auto 1.6rem}
+
+    /* Scenario card */
+    .lang .try-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.9rem 1.9rem 1.7rem;box-shadow:0 12px 34px rgba(15,35,51,.07)}
+    .lang .try-scene{font-family:var(--serif);font-size:1.12rem;line-height:1.6;color:var(--ink);margin:0 0 1rem}
+    .lang .try-note{font-style:italic;color:var(--ink-soft);font-size:.95rem;margin:0 0 .6rem}
+    .lang .try-setup{background:rgba(183,151,90,.14);border-radius:8px;padding:.7rem 1rem;font-size:.94rem;color:var(--ink);margin:0 0 1.2rem}
+    .lang .try-prompt{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--navy);margin:0 0 1rem}
+    .lang .try-instr{display:block;font-family:var(--ui);font-weight:400;font-style:italic;font-size:.92rem;color:var(--ink-soft);margin-top:.2rem}
+    .lang .try-opts{display:grid;gap:.6rem}
+    .lang .try-opt{all:unset;box-sizing:border-box;display:flex;gap:.85rem;align-items:flex-start;width:100%;background:#FBFAF7;border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;cursor:pointer;transition:border-color .15s}
+    .lang .try-opt:hover{border-color:var(--brand)}
+    .lang .try-opt:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+    .lang .try-key{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--ink-soft);background:#fff}
+    .lang .try-body{flex:1;min-width:0}
+    .lang .try-t{display:block;font-family:var(--serif);font-style:italic;font-size:1.04rem;line-height:1.45;color:var(--ink)}
+    .lang .try-why{display:none;margin-top:.55rem;font-size:.88rem;line-height:1.55;color:var(--ink-soft)}
+    .lang .try-why b{color:var(--ink)}
+    .lang .answered .try-why{display:block}
+    .lang .answered .try-opt{cursor:default}
+    .lang .answered .try-opt:hover{border-color:var(--line)}
+    .lang .try-opt.correct{border-color:#4E9A6E!important;background:rgba(78,154,110,.07)}
+    .lang .try-opt.correct .try-key{background:#4E9A6E;border-color:#4E9A6E;color:#fff}
+    .lang .try-opt.wrongpick{border-color:#CB8642!important;background:rgba(203,134,66,.07)}
+    .lang .try-opt.wrongpick .try-key{background:#CB8642;border-color:#CB8642;color:#fff}
+    .lang .try-verdict{display:none;font-weight:700;margin:0 0 .8rem}
+    .lang .answered .try-verdict{display:block}
+    .lang .try-verdict.good{color:#3E7D50}
+    .lang .try-verdict.miss{color:#A65E30}
+    .lang .try-takeaway{display:none;margin-top:1.2rem;background:var(--navy);color:#fff;border-radius:10px;padding:1.1rem 1.3rem;font-family:var(--serif);line-height:1.55}
+    .lang .try-takeaway b{display:block;font-family:var(--ui);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:.35rem}
+    .lang .answered .try-takeaway{display:block}
+    .lang .more{text-align:center;margin-top:1.4rem;font-weight:600}
+    .lang .more a{text-decoration:none}
+
+    /* Two companion cards */
+    .lang .pair{display:grid;grid-template-columns:1.15fr 1fr;gap:1.4rem;align-items:start}
+    .lang .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.8rem 1.8rem 1.7rem;box-shadow:0 12px 34px rgba(15,35,51,.06)}
+    .lang .res .tag{font-family:var(--ui);font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-deep);margin:0 0 .35rem}
+    .lang .res h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--navy);margin:0 0 .6rem}
+    .lang .res p{color:var(--ink-soft);margin:0 0 .8rem}
+    .lang .res ul{margin:0 0 1rem 1.1rem;color:var(--ink-soft)}
+    .lang .res li{margin-bottom:.35rem}
+    .lang .res li::marker{color:var(--brand)}
+
+    /* Form (matches /receive-field-guide/) */
+    .lang .form-card{margin-top:1.2rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+    .lang .form-card h4{font-family:var(--serif);font-weight:500;color:var(--navy);font-size:1.2rem;margin:0 0 1rem}
+    .lang .field{margin:0 0 1rem}
+    .lang .field label{display:block;font-family:var(--ui);font-weight:600;font-size:.86rem;color:var(--ink);margin:0 0 .35rem}
+    .lang .field input{width:100%;font-family:var(--ui);font-size:1rem;padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+    .lang .field input:focus{outline:none;border-color:var(--brand)}
+    .lang .err{display:none;color:#A4442E;font-size:.88rem;margin:-.3rem 0 .8rem}
+    .lang .err.on{display:block}
+    .lang .check{display:flex;gap:.6rem;align-items:flex-start;margin:.2rem 0 1.3rem;cursor:pointer;color:var(--ink-soft);font-size:.9rem;line-height:1.45}
+    .lang .check input{margin-top:.2rem;flex:0 0 auto;width:1.05rem;height:1.05rem;accent-color:var(--brand)}
+    .lang .form-card button[type=submit]{width:100%;font-family:var(--ui);font-weight:700;font-size:1.05rem;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:.95rem 1.4rem;cursor:pointer;transition:background .15s}
+    .lang .form-card button[type=submit]:hover{background:#17304a}
+    .lang .form-card button[type=submit]:disabled{opacity:.7;cursor:default}
+    .lang .fine{color:var(--ink-faint);font-size:.84rem;text-align:center;margin:1.1rem 0 0}
+    .lang .fine-tight{margin-top:.2rem}
+
+    /* Inline thank-you */
+    .lang #thanks{text-align:center}
+    .lang #thanks h4{text-align:center}
+    .lang #thanks p{color:var(--ink-soft);margin:0 auto .9rem;max-width:30rem}
+    .lang #thanks .read{display:inline-block;text-decoration:none;font-family:var(--ui);font-weight:700;font-size:1.05rem;color:#fff;background:var(--navy);border-radius:10px;padding:.9rem 1.8rem;margin:.3rem 0 .9rem}
+    .lang #thanks .read:hover{background:#17304a}
+
+    /* Program link */
+    .lang .go{display:inline-block;text-decoration:none;font-family:var(--ui);font-weight:600;color:var(--brand);border:1.5px solid var(--brand);border-radius:999px;padding:.75rem 1.4rem;margin-top:.2rem}
+    .lang .go:hover{background:var(--brand);color:#fff}
+
+    /* Endorsement */
+    .lang .quote{max-width:640px;margin:2.2rem auto 0;text-align:center}
+    .lang .quote blockquote{font-family:var(--serif);font-style:italic;color:var(--navy);font-size:1.1rem;line-height:1.55;margin:0 auto;max-width:36rem;text-wrap:balance}
+    .lang .quote figcaption{color:var(--ink-faint);font-size:.88rem;margin:.8rem 0 0}
+    .lang .quote figcaption b{color:var(--ink)}
+
+    @media(max-width:860px){ .lang .pair{grid-template-columns:1fr} }
+    @media(max-width:560px){
+      .lang .dirs{grid-template-columns:1fr}
+      .lang .try-card{padding:1.4rem 1.1rem}
+      .lang .res{padding:1.4rem 1.2rem}
+    }
+  </style>
+</Base>
