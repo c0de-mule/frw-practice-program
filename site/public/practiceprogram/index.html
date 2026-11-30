@@ -6256,6 +6256,7 @@ window.addEventListener('popstate',function(e){
     #frw-gate button:disabled{opacity:.6;cursor:default}
     #frw-gate .gmsg{min-height:1.2rem;font-size:.9rem;margin-top:.85rem;color:var(--ink-soft)}
     #frw-gate .gmsg.err{color:var(--bad)}
+    #frw-gate .gmsg a{color:inherit;text-decoration:underline}
     #frw-gate .ghint{margin-top:1.8rem;font-size:.8rem;color:var(--ink-faint);line-height:1.5}
     #frw-gate .ghint code{background:#efe9df;padding:.12rem .4rem;border-radius:4px;font-size:.78rem}
     /* The "stay on one device" warning is no longer true now that progress syncs. */
@@ -6329,7 +6330,7 @@ window.addEventListener('popstate',function(e){
       btn.disabled=true; btn.textContent='Checking…';
       let ok=false; try { ok=await db.checkEntitlement(email); } catch(e){ console.warn(e); }
       if(!ok){ btn.disabled=false; btn.textContent='Enter the program';
-        msg.className='gmsg err'; msg.textContent="We couldn't find a purchase for that email. Double-check the address you used at checkout, or contact support."; return; }
+        msg.className='gmsg err'; msg.innerHTML='We couldn\'t find a purchase for that email. Double-check the address you used at checkout, or email <a href="mailto:support@edenmethod.com">support@edenmethod.com</a>.'; return; }
       await enterAs(email);
     };
     btn.addEventListener('click', submit);
