@@ -8,7 +8,8 @@ export default defineConfig({
   trailingSlash: 'always',
   redirects: {
     '/infopage/': '/',
-    '/video-intro/': '/',
+    // No standalone video page — old /video-intro/ links land on the home-page video section.
+    '/video-intro/': '/#watch',
     '/programoverview/': '/',
     '/practicepreviews/': '/',
     '/framework/': '/fieldguide/',
