@@ -275,6 +275,7 @@ a{color:var(--attune)}
 .rec-name .rec-name-print{display:none;font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
 .rec-date{font-size:.85rem;color:var(--ink-faint);margin:.2rem 0 0}
 .rec-keep{font-size:.88rem;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;margin:0 0 1.2rem;text-align:center}
+.pdf-hint{font-size:.82rem;color:var(--ink-faint);margin:.45rem 0 0;text-align:center;line-height:1.45}
 .rec-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.9rem}
 .rec-table th,.rec-table td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .rec-table th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;background:#FBFAF7}
@@ -1224,7 +1225,7 @@ const ITEMS = [
   "position": "closing",
   "targetFunction": "Consolidating Gains",
   "pair": null,
-  "scene": "Fifty minutes ago the memory of the crash at the intersection was an 8. Now she describes it flatly, almost bored. “Huh. It’s just... a thing that happened.” Five minutes are left in the session.",
+  "scene": "Fifty minutes ago the memory of the crash at the intersection was an 8. Now she describes it flatly, almost bored. “Huh. It’s just... a thing that happened.” She now calls it a 1. Five minutes are left in the session.",
   "setup": null,
   "prompt": "Where should the next phrase go?",
   "options": [
@@ -1462,7 +1463,7 @@ const ITEMS = [
   "accent": "explore",
   "issue": "public speaking",
   "position": "stall",
-  "targetFunction": "Explore (find the missing layer)",
+  "targetFunction": "Explore (the unnamed fear)",
   "pair": null,
   "scene": "The SUD on next week’s presentation has sat at 6 for three rounds, though every phrase “feels true,” she says. She is calm and puzzled, and her breathing is even. In passing she mentioned who will be in the audience, her old department head, and then moved straight on.",
   "setup": null,
@@ -1476,7 +1477,7 @@ const ITEMS = [
    {
     "t": "Explore",
     "ok": true,
-    "why": "<b>Explore — finding the missing layer.</b> A stalled SUD in a settled body is the signature of an unnamed layer. The fear under the fear. She walked past the candidate herself a minute ago. Offer it back and let her sort it: <i>“Maybe it isn’t the presentation. Maybe it’s one particular face in that room. True or false?”</i>"
+    "why": "<b>Explore — the unnamed fear.</b> A stalled SUD in a settled body is the signature of something that has not been named. The fear under the fear. She walked past the candidate herself a minute ago. Offer it back and let her sort it: <i>“Maybe it isn’t the presentation. Maybe it’s one particular face in that room. True or false?”</i>"
    },
    {
     "t": "Lead",
@@ -1484,7 +1485,7 @@ const ITEMS = [
     "why": "Leading over an unresolved 6 builds on sand. The number will be back next week."
    }
   ],
-  "takeaway": "A stalled SUD with a calm body usually means a layer hasn’t been named yet. Offer a candidate and check it."
+  "takeaway": "A stalled SUD with a calm body usually means something has not been named yet. Offer a candidate and check it."
  },
  {
   "id": "s1-039",
@@ -2276,7 +2277,7 @@ const ITEMS = [
    {
     "t": "The shame of losing my job — I’ve been carrying it alone for three weeks.",
     "ok": true,
-    "why": "<b>Naming the Problem.</b> It says the unsaid word — shame — accurately and without amplifying it, and honors the aloneness. Being named is being heard."
+    "why": "<b>Naming the Problem.</b> It says the unsaid word — shame — accurately and without amplifying it, and honors the aloneness. Being named is being heard. This is not a guess at hidden material but the plain name of what he has been managing in the open, which is why it needs no “True or false?” attached."
    },
    {
     "t": "Everything happens for a reason, and something better is already on its way.",
@@ -3459,7 +3460,7 @@ const ITEMS = [
   "position": "mid-processing",
   "targetFunction": "Exploration via Metaphor",
   "pair": null,
-  "scene": "He circles a dread he cannot describe. “It’s not fear exactly, it’s... I don’t know.” His SUD is at 4. Finally he asks, “Does that make any sense?”",
+  "scene": "He gestures at a dread he cannot describe. “It’s not fear exactly, it’s... I don’t know.” His SUD is at 4. Finally he asks, “Does that make any sense?”",
   "setup": "The moment calls to <b>EXPLORE</b>. He’s asked for help finding a shape. Offer a clarifying image, with the check attached.",
   "prompt": "Which best fits this moment?",
   "options": [
@@ -4175,7 +4176,7 @@ const ITEMS = [
     "why": "<b>Use of Humor — as overshoot</b>. The overshoot version of the same error, with stage lighting."
    },
    {
-    "t": "I just spent an hour on my stutter, and the shame never once took the microphone.",
+    "t": "I just spent an hour on my stutter, and the shame never once took the wheel.",
     "ok": true,
     "why": "<b>Lead — Consolidating Gains.</b> He lived the shift without noticing it. Handing him the observation is the consolidation. Unwitnessed gains evaporate. Witnessed ones compound."
    },
@@ -5071,7 +5072,7 @@ const ITEMS = [
   "targetFunction": "Validating — witness the proportion",
   "pair": "Challenging vs Transcending",
   "scene": "Her jaw is set and her fists are on her thighs, white-knuckled. She has not spoken for a minute, and she has been staring at a point behind you. “I want to tear something apart,” she finally says. Her SUD is at 8.",
-  "setup": "The rage is intact and articulated. It doesn’t want fixing.",
+  "setup": "She has named the rage and it has not shrunk. It doesn’t want fixing.",
   "prompt": "Which best fits this moment?",
   "options": [
    {
@@ -5210,7 +5211,7 @@ const ITEMS = [
   "position": "late",
   "targetFunction": "Re-experiencing Past Events Safely",
   "pair": "Connecting vs Re-experiencing",
-  "scene": "The toast his father gave at his graduation party was barbed, and delivered in front of everyone. You worked it last session and mapped it to his dread of celebrations, and it is a steady 4 now. “I can hold the whole scene,” he says. “But it still leaves me feeling exactly the way it did that day.”",
+  "scene": "The toast his father gave at his graduation party was cutting, and delivered in front of everyone. You worked it last session and mapped it to his dread of celebrations, and it is a steady 4 now. “I can hold the whole scene,” he says. “But it still leaves me feeling exactly the way it did that day.”",
   "setup": "The event has been faced and mapped. What still needs to change is the felt response it leaves behind.",
   "prompt": "Which best fits this moment?",
   "options": [
@@ -5805,7 +5806,8 @@ function showRecord(quiet){
     +'<div class="rec-name"><span class="rec-name-label">Name</span><input id="rec-name" type="text" maxlength="80" placeholder="Your name (optional)" value="'+esc(name).replace(/"/g,'&quot;')+'"><span class="rec-name-print">'+esc(name)+'</span></div>'
     +'<p class="rec-date">'+fmtDate(new Date().toISOString())+'</p></div>'
     +'<p class="rec-keep noprint">Print this record or save it as a PDF to keep a copy.</p>'
-    +'<p class="rec-top-print noprint"><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button></p>';
+    +'<p class="rec-top-print noprint"><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button></p>'
+    +'<p class="pdf-hint noprint">To save rather than print, choose “Save as PDF” as the destination in the window that opens.</p>';
   // the scores
   h+='<table class="rec-table"><thead><tr><th>Tier</th><th>First pass</th><th>Second pass<span class="th-sub">(on missed items)</span></th><th>Completed</th></tr></thead><tbody>';
   let got=0,tot=0,all=true;
@@ -5854,7 +5856,7 @@ function showRecord(quiet){
     h+='</section>';
   });
   if(!tiers.some(k=>store[k]&&store[k].done)) h+='<p class="rec-empty" style="text-align:center;margin-top:1.2rem">Your record fills in as you complete each tier.</p>';
-  h+='<div class="resbtns noprint"><button class="btn ghost" onclick="window.print()">Print or save as PDF</button><button class="btn" onclick="goHome()">Back to the tiers</button></div>';
+  h+='<div class="resbtns noprint"><button class="btn ghost" onclick="window.print()">Print or save as PDF</button><button class="btn" onclick="goHome()">Back to the tiers</button></div><p class="pdf-hint noprint">To save rather than print, choose “Save as PDF” as the destination in the window that opens.</p>';
   const body=document.getElementById('rec-body'); body.innerHTML=h; bindRefl(body);
   const ni=document.getElementById('rec-name');
   ni.addEventListener('input',()=>{ try{ localStorage.setItem(NAME_KEY,ni.value); }catch(e){} try{ scheduleRemotePush(); }catch(e){} body.querySelector('.rec-name-print').textContent=ni.value; });
