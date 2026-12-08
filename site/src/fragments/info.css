@@ -529,7 +529,9 @@ footer .fbar{display:flex;flex-direction:column;align-items:center;gap:.4rem;tex
 .hero .hero-centered .hook-h{max-width:none;margin:0 0 .6rem}
 .hero .hero-centered .hero-hook{max-width:28ch;margin:0 auto .2rem;text-align:center}
 .hero-brand{margin:1.7rem auto 1.6rem}
-.hero-brand .hero-logo-name{font-family:var(--ui);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.76rem;color:var(--brass);margin:0 0 .9rem;line-height:1.25}
+.hero-brand .hero-logo-name{display:flex;flex-direction:column;align-items:center;gap:.05rem;font-family:var(--ui);font-weight:700;text-transform:uppercase;color:var(--brass);margin:0 0 .9rem;line-height:1.25}
+.hero-brand .hero-logo-name .cn-line{font-size:1rem;letter-spacing:.34em;padding-left:.34em;white-space:nowrap}
+.hero-brand .hero-logo-name .cn-line.cn-long{font-size:.8rem;letter-spacing:.3em;padding-left:.3em}
 .hero-brand .hero-compass{width:min(200px,56%);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 38px rgba(5,14,24,.5))}
 .hero-brand .hero-logo-needle{font-family:var(--serif);font-style:italic;color:#C6D4DF;font-size:.98rem;line-height:1.4;margin:.95rem auto 0;max-width:34rem}
 .hero-brand .hero-logo-needle span{display:block}
