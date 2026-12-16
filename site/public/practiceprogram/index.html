@@ -268,6 +268,18 @@ a{color:var(--attune)}
 #r-refl{margin-bottom:1.2rem}
 .rec-head{text-align:center;margin-bottom:1.3rem}
 .rec-top-print{text-align:center;margin:-.2rem 0 1.4rem}
+.rec-cert{text-align:center;border:1px solid var(--line);border-radius:12px;padding:2rem 1.6rem;margin:0 0 1.6rem;background:#fff}
+.cert-eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin:0}
+.cert-title{font-family:var(--serif);font-weight:400;font-size:1.8rem;color:var(--navy);margin:.4rem 0 1.1rem}
+.cert-name{font-family:var(--serif);font-size:1.35rem;color:var(--ink);margin:0 0 .2rem;min-height:1.6rem}
+.cert-prompt{font-size:.85rem;color:var(--ink-faint);margin:0 0 .4rem}
+.cert-body{max-width:34rem;margin:.6rem auto 1rem;line-height:1.55}
+.cert-cite,.cert-ce{font-size:.85rem;color:var(--ink-soft);margin:.3rem auto;max-width:32rem}
+.cert-note{font-size:.82rem;font-style:italic;color:var(--ink-faint);max-width:32rem;margin:1rem auto .6rem}
+@media print{
+  .rec-cert{break-inside:avoid;page-break-inside:avoid;border-color:#ccc}
+  body.cert-only #rec-body > *:not(.rec-cert){display:none !important}
+}
 .rec-head h1{font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--navy);margin:.2rem 0 .3rem}
 .rec-head .eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin:0}
 .rec-name{display:flex;justify-content:center;align-items:center;gap:.5rem;margin:.6rem 0 .2rem;font-size:.9rem;color:var(--ink-soft)}
@@ -5733,7 +5745,7 @@ function refreshCE(){
 function ceHTML(){
   const st=ceStatus();
   return '<div class="cebox"><h4>If you want to earn CE credit</h4>'
-    +'<p class="ce-sub">6 CE hours through the Association for Comprehensive Energy Psychology (ACEP). ACEP handles the $39 CE fee, the post-test, and the certificate.</p>'
+    +'<p class="ce-sub">6 CE hours through the Association for Comprehensive Energy Psychology (ACEP). ACEP handles the $39 CE fee, the post-test, and the CE certificate.</p>'
     +'<table class="ce-table"><thead><tr><th></th><th>Tier completed</th><th>Second pass</th><th>Reflections</th></tr></thead><tbody>'+st.rows.join('')+'</tbody></table>'
     +'<p class="ce-note">The credit also includes reading the Field Guide and the Guide on a Page. A tier with no missed items needs no second pass.</p>'
     +(st.all?'<p class="ce-ready">Everything the Program tracks is complete. You’re ready for the post-test.</p>':'<p class="ce-ready not">When every row shows a check, you’re ready for the post-test.</p>')
@@ -5802,11 +5814,36 @@ function toggleFold(btn){
 function showRecord(quiet){
   const tiers=['read','phrase','twin'];
   let name=''; try{ name=localStorage.getItem(NAME_KEY)||''; }catch(e){}
-  let h='<div class="rec-head"><p class="eyebrow">Finding the Right Words · Practice Program</p><h1>Your Practice Record</h1>'
+  const allDone = ['read','phrase','twin'].every(k => store[k] && store[k].done);
+  let certDate = '';
+  if (allDone) {
+    const ds = ['read','phrase','twin'].map(k => store[k].doneAt).filter(Boolean).sort();
+    if (ds.length) certDate = fmtDate(ds[ds.length - 1]);
+  }
+  let h='';
+  if(allDone){
+    h+='<div class="rec-cert">'
+      +'<p class="cert-eyebrow">Finding the Right Words &middot; Practice Program</p>'
+      +'<h2 class="cert-title">Certificate of Completion</h2>'
+      +'<p class="cert-name">'+esc(name)+'</p>'
+      +(name?'':'<p class="cert-prompt noprint">Enter your name below and it will appear here.</p>')
+      +'<p class="cert-body">completed all three tiers of the Finding the Right Words'
+      +' Practice Program — 144 clinical scenarios in the language of acupoint tapping'
+      +' — on '+certDate+'.</p>'
+      +'<p class="cert-cite">The Program is built on the framework published in'
+      +' Feinstein, D., &amp; Rajah, S. (2026). <i>Frontiers in Psychology, 17</i>:1800386.</p>'
+      +'<p class="cert-note">This is a record of completion. It is not a certification,'
+      +' license, or credential, and it does not qualify the holder to practice.</p>'
+      +'<p class="cert-ce">Licensed professionals may also earn 6 CE hours through ACEP.</p>'
+      +'</div>';
+  }
+  h+='<div class="rec-head"><p class="eyebrow">Finding the Right Words · Practice Program</p><h1>Your Practice Record</h1>'
     +'<div class="rec-name"><span class="rec-name-label">Name</span><input id="rec-name" type="text" maxlength="80" placeholder="Your name (optional)" value="'+esc(name).replace(/"/g,'&quot;')+'"><span class="rec-name-print">'+esc(name)+'</span></div>'
     +'<p class="rec-date">'+fmtDate(new Date().toISOString())+'</p></div>'
     +'<p class="rec-keep noprint">Print this record or save it as a PDF to keep a copy.</p>'
-    +'<p class="rec-top-print noprint"><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button></p>'
+    +'<p class="rec-top-print noprint"><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button>'
+    +(allDone?'<button class="btn ghost" type="button" onclick="printCert()">Print the certificate only</button>':'')
+    +'</p>'
     +'<p class="pdf-hint noprint">To save rather than print, choose “Save as PDF” as the destination in the window that opens.</p>';
   // the scores
   h+='<table class="rec-table"><thead><tr><th>Tier</th><th>First pass</th><th>Second pass<span class="th-sub">(on missed items)</span></th><th>Completed</th></tr></thead><tbody>';
@@ -5866,6 +5903,26 @@ function showRecord(quiet){
   show('record');
 }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function printCert(){
+  document.body.classList.add('cert-only');
+  window.print();
+  setTimeout(function(){ document.body.classList.remove('cert-only'); }, 800);
+}
+// On first completion of all three tiers, tell ActiveCampaign (server-side, key
+// held in /api/complete) so the "program-completed" segment can be mailed. Guarded
+// by a per-email sentinel; AC also treats a repeat tag as a no-op.
+function notifyProgramCompleted(){
+  var em=''; try{ em=(localStorage.getItem('frw_current_email')||'').trim().toLowerCase(); }catch(e){}
+  if(!em) return;
+  var sk='frw_completed_sent:'+em;
+  try{ if(localStorage.getItem(sk)==='1') return; }catch(e){}
+  try{ localStorage.setItem(sk,'1'); }catch(e){}
+  try{
+    fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})})
+      .then(function(r){ if(!r.ok){ try{ localStorage.removeItem(sk); }catch(e){} } })
+      .catch(function(){ try{ localStorage.removeItem(sk); }catch(e){} });
+  }catch(e){ try{ localStorage.removeItem(sk); }catch(e2){} }
+}
 
 function renderSidebar(){
   if(!cur)return;
@@ -6072,6 +6129,7 @@ function finish(){
     const tiers=['read','phrase','twin'];
     const allDone=tiers.every(k=>store[k]&&store[k].done);
     if(allDone){
+      notifyProgramCompleted();
       bd.style.display='grid'; bd.classList.add('bd4');
       let got=0,tot=0;
       const cells=tiers.map(k=>{
