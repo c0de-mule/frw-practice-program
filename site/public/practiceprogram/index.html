@@ -5560,12 +5560,14 @@ function renderFresh(confirming){
       '<button class="yes" id="freshyes" type="button">Erase and start fresh</button>'+
       '<button class="no" id="freshno" type="button">Cancel</button></div>';
     document.getElementById('freshno').addEventListener('click',function(){ renderFresh(false); });
-    document.getElementById('freshyes').addEventListener('click',function(){
+    document.getElementById('freshyes').addEventListener('click',async function(){
       store={}; cur=null;
       try{ localStorage.removeItem(KEY); }catch(e){}
-      try{ scheduleRemotePush(); }catch(e){}
       renderHome();
       window.scrollTo({top:0,behavior:'smooth'});
+      /* clear the cloud copy immediately so nothing can be pulled back later */
+      try{ if(window.flushRemoteNow){ await window.flushRemoteNow(); } else { scheduleRemotePush(); } }
+      catch(e){ try{ scheduleRemotePush(); }catch(_){} }
     });
     var n=document.getElementById('freshno'); if(n) n.focus();  /* safe option holds focus */
   }
@@ -6332,6 +6334,17 @@ window.addEventListener('popstate',function(e){
     if(!currentEmail) return;
     clearTimeout(pushT);
     pushT = setTimeout(async ()=>{ try { await db.saveProgress(currentEmail, localPayload()); } catch(e){ console.warn('push failed', e); } }, 700);
+  };
+
+  /* Immediate (non-debounced) push, used by Start fresh so the cloud copy is
+     cleared the instant the user confirms rather than on the 700ms debounce.
+     Without this, closing the tab right after erasing could leave stale
+     progress in the cloud for the merge to pull back on the next sign-in. */
+  window.flushRemoteNow = function(){
+    if(!currentEmail) return Promise.resolve();
+    clearTimeout(pushT);
+    try { return Promise.resolve(db.saveProgress(currentEmail, localPayload())).catch(function(){}); }
+    catch(e){ return Promise.resolve(); }
   };
 
   /* ---------- gate UI ---------- */
