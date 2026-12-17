@@ -6280,6 +6280,52 @@ window.addEventListener('popstate',function(e){
     } catch(e){}
   }
 
+  /* ---------- merge two copies on sign-in (never lose completed work) ----------
+     The old rule was "cloud wins", which forced people to sign in on the right
+     device first. Instead we reconcile tier by tier: a finished tier always beats
+     an unfinished one, the later of two finished tiers wins, an in-progress tier
+     keeps whichever got further, and written reflections are never dropped. This
+     makes sign-in order irrelevant. */
+  function keepRefl(winner, other){
+    if(!other || !Array.isArray(other.refl) || !other.refl.length) return winner;
+    const w = Object.assign({}, winner);
+    const wr = Array.isArray(w.refl) ? w.refl.slice() : [];
+    const or = other.refl;
+    const n = Math.max(wr.length, or.length), out = [];
+    for(let i=0;i<n;i++){
+      const a = (wr[i]||'').trim(), b = (or[i]||'').trim();
+      out[i] = a ? wr[i] : (b ? or[i] : (wr[i]||''));
+    }
+    w.refl = out;
+    return w;
+  }
+  function mergeEntry(a, b){
+    if(!a || typeof a!=='object') return b;
+    if(!b || typeof b!=='object') return a;
+    const ad = a.done===true, bd = b.done===true;
+    if(ad && !bd) return keepRefl(a, b);
+    if(bd && !ad) return keepRefl(b, a);
+    if(ad && bd){
+      const at = Date.parse(a.doneAt||'')||0, bt = Date.parse(b.doneAt||'')||0;
+      return bt > at ? keepRefl(b, a) : keepRefl(a, b);
+    }
+    const an = (a.correct||[]).length + (a.missed||[]).length;
+    const bn = (b.correct||[]).length + (b.missed||[]).length;
+    if(bn > an) return b;
+    if(an > bn) return a;
+    return (b.pos||0) > (a.pos||0) ? b : a;
+  }
+  function mergeProgress(localP, remoteP){
+    const lp = (localP && localP.progress) || {};
+    const rp = (remoteP && remoteP.progress) || {};
+    const keys = new Set(Object.keys(lp).concat(Object.keys(rp)));
+    const merged = {};
+    keys.forEach(k => { merged[k] = mergeEntry(lp[k], rp[k]); });
+    const ln = (localP && typeof localP.name==='string' && localP.name.trim()) ? localP.name : '';
+    const rn = (remoteP && typeof remoteP.name==='string') ? remoteP.name : '';
+    return { progress: merged, name: ln || rn || '', savedAt: new Date().toISOString() };
+  }
+
   /* debounced push, called by the original save() after every change */
   let pushT=null;
   window.scheduleRemotePush = function(){
@@ -6404,12 +6450,21 @@ window.addEventListener('popstate',function(e){
   async function enterAs(email){
     currentEmail=email;
     try { localStorage.setItem(EMAIL_KEY, email); } catch(e){}
-    /* Adopt remote progress if the account has any; otherwise seed the backend
-       with whatever is already in this browser. (Prototype rule: remote-wins
-       when present. Two devices edited offline at once is out of scope here.) */
+    /* Reconcile this browser's copy with the cloud copy so sign-in order never
+       loses completed work, then push the merged result back up so the cloud
+       always holds the richest copy. If the cloud has nothing yet, seed it with
+       whatever is in this browser. */
+    const localP = localPayload();
     let remote=null; try { remote=await db.getProgress(email); } catch(e){ console.warn('pull failed', e); }
-    if(remote && remote.progress && Object.keys(remote.progress).length){ applyPayload(remote); }
-    else { try { await db.saveProgress(email, localPayload()); } catch(e){} }
+    const remoteHas = !!(remote && remote.progress && Object.keys(remote.progress).length);
+    const localHas  = !!(localP && localP.progress && Object.keys(localP.progress).length);
+    if(remoteHas){
+      const merged = mergeProgress(localP, remote);
+      applyPayload(merged);
+      try { await db.saveProgress(email, merged); } catch(e){}
+    } else if(localHas){
+      try { await db.saveProgress(email, localP); } catch(e){}
+    }
     try { store = sanitizeStore(load()); } catch(e){}
     hideGate(); addSwitch(); renderHome(); window.scrollTo(0,0);
   }
